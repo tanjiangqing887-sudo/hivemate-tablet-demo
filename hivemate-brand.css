@@ -7,45 +7,20 @@
   letter-spacing: -.02em;
   line-height: 1.25;
   white-space: nowrap;
-  color: #1D4ED8;
+  color: #35577c;
   text-shadow: none;
 }
-.hm-preview .hm-preview-bar .hm-brand-wordmark { font-size: 17px; font-weight: 500; color: #1D4ED8; }
-.tw-app .tw-brand .hm-brand-wordmark { font-size: 24px; font-weight: 500; color: #1D4ED8; }
-#app-viewport .hm-explore-refresh .hm-home-brand.hm-brand-wordmark { font-size: 14px; letter-spacing: -.02em; color: #3E88FC; }
-.hm-legacy-activity header .hm-brand-wordmark { color: #3E88FC; }
-.hmp-navbar-brand > .hm-brand-wordmark { font-size: 17px; font-weight: 500; letter-spacing: -.02em; color: #1D4ED8; }
+.hm-preview .hm-preview-bar .hm-brand-wordmark { font-size: 17px; font-weight: 500; color: #35577c; }
+.tw-app .tw-brand .hm-brand-wordmark { font-size: 24px; font-weight: 500; color: #35577c; }
+#app-viewport .hm-explore-refresh .hm-home-brand.hm-brand-wordmark { font-size: 14px; letter-spacing: -.02em; color: #7286a1; }
+.hm-legacy-activity header .hm-brand-wordmark { color: #7286a1; }
+.hmp-navbar-brand > .hm-brand-wordmark { font-size: 17px; font-weight: 500; letter-spacing: -.02em; color: #35577c; }
 .parent-entry-brand { margin: 4px 0 20px; font-size: 20px; }
 .teacher-phone-app .hm-brand-wordmark { font-size: 17px; }
 .brand .hm-brand-wordmark { font-size: 23px; }
 .preview-brand .hm-brand-wordmark { font-size: 17px; }
 .tablet-title .tablet-logo { width: auto; height: auto; padding: 0; border: 0; background: none; box-shadow: none; }
-.tablet-logo .hm-brand-wordmark { font-size: 17px; color: #3E88FC; }
-.mini-navbar > .hm-brand-wordmark { font-size: 17px; font-weight: 500; color: #1D4ED8; }
+.tablet-logo .hm-brand-wordmark { font-size: 17px; color: #7286a1; }
+.mini-navbar > .hm-brand-wordmark { font-size: 17px; font-weight: 500; color: #35577c; }
 
 .preview-brand > .hm-brand-wordmark { display: inline-block; }
-
-/* Supplied vector, tinted with each surface's primary color.
-   The original text remains available as the accessible name. */
-.hm-brand-wordmark {
-  position: relative;
-  width: 6.08em;
-  height: 1.05em;
-  overflow: hidden;
-  text-indent: -9999px;
-  vertical-align: middle;
-  flex-shrink: 0;
-}
-.hm-brand-wordmark::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: currentColor;
-  -webkit-mask: url('./hivemate-wordmark.svg') center / contain no-repeat;
-  mask: url('./hivemate-wordmark.svg') center / contain no-repeat;
-}
-/* Teacher identity only: lighter blue requested for the logo, not UI controls. */
-.tw-app .tw-brand .hm-brand-wordmark { color: #4385EC; }
-.hm-preview .hm-preview-bar .hm-brand-wordmark { color: #1D4ED8; }
-#app-viewport .hm-brand-wordmark { color: var(--twj-primary, #3E88FC); }
-.hmp-preview .hm-brand-wordmark { color: var(--hmp-accent, #2867B2); }

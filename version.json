@@ -1,7 +1,11 @@
 {
-  "optimization": "28 张图片无损 WebP，照片导入示例 600×800",
+  "edition": "workbench-demo",
+  "source_project": "hivemate-workbench-demo",
+  "source_port": 4187,
+  "served_index_sha256": "0a64b364f2b0cbe4759051dbc6ed1c00a74ec7546ca494f20cef118442634e8e",
+  "served_entry": "index-DbqvGyc6.js",
   "built_at": "2026-12-03",
-  "source_commit": "279603ffdaca789dc907c6127b480b24068378a7",
-  "edition": "HiveMate 三端交互演示",
-  "entry_gate": "browser-password-v2"
+  "entry_gate": "browser-password-v2",
+  "optimization": "lossless WebP + sample photo ZIP",
+  "source_repository": "tanjiangqing887-sudo/hivemate-tablet"
 }

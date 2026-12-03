@@ -752,7 +752,7 @@ window.homeworkPrototype = (() => {
     const sum = (rows, field) => rows.reduce((total, row) => total + row[field], 0);
     return `<div class="hp-hero"><span class="hp-eyebrow">${workScope.view === 'school' ? '学校管理员 · 只读' : workScope.view === 'homeroom' ? '班主任 · 本班' : '任课老师 · 数学'}</span><h1>作业与打卡</h1><p>查看作业进度与逐项提交。</p></div>${workScope.view === 'school' ? `<div class="hp-stats"><section><b>${homework.length}</b><span>已截止作业</span></section><section><b>${sum(homework, 'completed')}/${sum(homework, 'target')}</b><span>整份完成</span></section><section><b>${sum(checkins, 'completed')}/${sum(checkins, 'target')}</b><span>打卡完成</span></section></div><p class="hp-muted">进行中 ${tasks.length - due.length} 期；作业与打卡分别统计。</p>` : `<button data-ui-action="primary" class="hp-primary hp-publish-entry" onclick="homeworkPrototype.compose()">${hasTeacherDraft() ? '草稿 · 继续编辑' : '＋ 发布作业或打卡'}</button>${hasTeacherDraft() ? `<p class="hp-muted">当前草稿：${escape(draft.title||'未命名作业')}<br>发布内容已自动保存在草稿中，尚未发送给学生。</p><div class="hp-draft-actions"><button data-ui-action="secondary" class="hp-secondary" onclick="homeworkPrototype.newTeacherDraft()">＋ 新建另一份</button><button data-ui-action="danger" class="hp-text-button" onclick="homeworkPrototype.deleteTeacherDraft()">删除当前草稿</button></div>` : ''}`}<h2 class="hp-section">范围内任务</h2>${tasks.map(original => { const task = teacherTask(original); const stat = summary(task); return `<button class="hp-card hp-task" onclick="homeworkPrototype.openTeacher('${task.id}',true)"><span class="hp-line"><strong><span class="hp-list-subject">${escape(task.subject||'综合')}</span>${escape(task.title)}</strong><em>${task.kind === 'checkin' ? '打卡' : '作业'}</em></span><small>共 ${task.items.length} 项 · ${escape([...new Set(task.items.map(item=>typeLabel(item.type)))].join('、'))}</small><small>${escape(task.classIds.map(id => classes.find(row => row.id === id)?.name).join('、'))} · 截止 ${escape(task.deadline)} · ${new Date(task.deadline.replace(' ', 'T')).getTime() > Date.now() ? '进行中' : '已截止'}</small><span class="hp-line hp-task-bottom"><span>完成 ${stat.completed} / ${stat.target}</span><b>${stat.rate}% ›</b></span></button>`; }).join('') || '<section class="hp-card hp-muted">当前范围暂无任务。</section>'}`;
   }
-
+  const filterTitle = { all: '全部学生', completed: '已完成学生', partial: '未交齐学生', missing: '未交齐学生', wrong: '答错学生', questionWrong: '本题答错学生' };
   function studentRows(task) {
     return targetIds(task).map(id => {
       const student = students.find(row => row.id === id);
@@ -824,7 +824,7 @@ window.homeworkPrototype = (() => {
     return '<section class="hp-grade-status"><strong>'+escape(progress.title)+'</strong><small>'+(progress.pending?'提交已成功，可离开页面稍后查看；完成时间以实际批改结果为准。':parent?'AI 判定供参考，教师纠正后自动同步。':'待复核、识别不清和无可靠答案不计入有效判定。')+'</small></section>';
   };
   const canRelease = task => workScope.view!=='school'&&task.publishedBy===workScope.teacherId;
-
+  function gradeDemoControls() { return ''; }
   const standardRecords=task=>latestRows(store.submissions.filter(r=>r.taskId===task.id&&targetIds(taskById(task.id)).includes(r.studentId)));
   const workflowTask=task=>taskById(task.id);
   function syncAnswerWorkflow(task,conflicts=false){const base=workflowTask(task);if(!base?.needsAnswerConfirmation)return;const records=standardRecords(base);grading.initializeAnswerStandards(base,records,conflicts);}
@@ -849,8 +849,15 @@ window.homeworkPrototype = (() => {
     return {task,record,q,src:photoPath(record,q)};
   }
   function batchKey(){return [teacherTaskId,teacherQuestionId,detailClassId,teacherFilter,workScope.teacherId].join(':');}
-
-
+  function batchChoice(row){
+    if(!batchContext(row.id))return '';
+    if(batchReview.key!==batchKey())batchReview={key:batchKey(),selected:{},choice:''};
+    return `<label class="hp-batch-check"><input type="checkbox" ${batchReview.selected[row.id]?'checked':''} onchange="homeworkPrototype.toggleBatchStudent('${row.id}')">已看原图，选中这位学生</label>`;
+  }
+  function batchToolbar(){
+    const ids=Object.keys(batchReview.selected),holdOnly=ids.some(id=>!batchReview.selected[id].reviewed);if(batchReview.key!==batchKey()||!ids.length)return workflowNotice?`<p role="status" class="hp-muted">${escape(workflowNotice)}</p>`:'';
+    return `<section class="hp-batch-toolbar" aria-label="批量判定"><span class="hp-line"><strong>已选 ${ids.length} 人</strong><button data-ui-action="secondary" class="hp-text-button" onclick="homeworkPrototype.clearBatch()">取消选择</button></span><small>${escape(ids.map(id=>students.find(s=>s.id===id)?.name||id).join('、'))}</small><div class="hp-inline-verdict">${[['right','判对'],['wrong','判错'],['hold','暂缓']].map(([v,label])=>`<button ${holdOnly&&v!=='hold'?'disabled':''} class="${batchReview.choice===v?'selected':''}" onclick="homeworkPrototype.chooseBatch('${v}')">${label}</button>`).join('')}</div>${batchReview.choice?`<button data-ui-action="primary" class="hp-primary" onclick="homeworkPrototype.saveBatch()">保存 ${ids.length} 人的${{right:'判对',wrong:'判错',hold:'暂缓'}[batchReview.choice]}结果</button>`:''}${workflowNotice?`<p role="status">${escape(workflowNotice)}</p>`:''}</section>`;
+  }
   function rememberReview(){
     if(!teacherTaskId||!teacherQuestionId)return;
     store.reviewPositions||={};store.reviewPositions[workScope.teacherId+':'+teacherTaskId]={questionId:teacherQuestionId,filter:teacherFilter,classId:detailClassId,studentId:gradeReviewDraft?.studentId||''};save();
@@ -1080,7 +1087,11 @@ window.homeworkPrototype = (() => {
     const image=r?`<${tag} class="hp-question-photo-crop"${href}><img alt="题目区域的原照片截取" src="${src}" style="width:${100/r.width}%;height:${100/r.height}%;left:${-100*r.x/r.width}%;top:${-100*r.y/r.height}%" onload="this.parentElement.style.aspectRatio=(this.naturalWidth*${r.width})/(this.naturalHeight*${r.height})"></${tag}>`:`<img class="hp-original" src="${src}" alt="题目定位尚未返回，展示整页原照片"><small>题目区域尚未定位，暂展示整页原图。</small>`;
     return `${link?`<div class="hp-line">${link}</div>`:''}${image}<small>${scope}${r?' · 已截取当前题目':''}</small>`;
   }
-
+  function inlineGradeControls(task, row, question, src) {
+    if(!canRelease(task)||!['confirmed','review','unreadable','no-answer'].includes(row.q.state))return '';
+    const d=gradeReviewDraft,active=d?.inline&&d.taskId===task.id&&d.questionId===question.id&&d.studentId===row.id;
+    return `<div class="hp-inline-verdict" role="group" aria-label="${escape(row.name)}的判定">${[['right','✓ 判对'],['wrong','× 判错'],['hold','暂缓']].map(([value,label])=>`<button ${!src&&value!=='hold'?'disabled':''} aria-pressed="${!!active&&d.choice===value}" class="${active&&d.choice===value?'selected '+value:''}" onclick="homeworkPrototype.chooseInlineGrade('${task.id}','${question.id}','${row.id}','${value}')">${label}</button>`).join('')}</div>${active?`<div class="hp-inline-save"><small role="status">${escape(d.error||'待保存：'+({right:'判对',wrong:'判错',hold:'暂缓'}[d.choice]))}</small><button data-ui-action="secondary" class="hp-text-button" onclick="homeworkPrototype.closeGradeReview()">取消</button><button data-ui-action="primary" class="hp-secondary" onclick="homeworkPrototype.saveInlineGrade()">保存</button></div>`:''}`;
+  }
   function questionStudents(task, filtered=true) {
     return studentRows(task).map(row=>({...row,q:row.records.flatMap(r=>r.questions||[]).find(q=>q.id===teacherQuestionId)})).filter(row=>row.q&&(!filtered||((teacherFilter==='all'||teacherFilter==='correct'&&grading.isFormalGrade(row.q)&&row.q.correct||teacherFilter==='wrong'&&grading.isFormalGrade(row.q)&&!row.q.correct||teacherFilter==='pending'&&!grading.isFormalGrade(row.q))&&row.name.includes(browseSearch.trim()))));
   }
@@ -1127,9 +1138,18 @@ window.homeworkPrototype = (() => {
   const learning=()=>window.homeworkLearning;
   function readNotebook(){try{const entries=JSON.parse(previewStorage.getItem(learning().NOTEBOOK_KEY)||'[]');return Array.isArray(entries)?entries:[];}catch{return [];}}
   function parentQuestionContext(){const task=taskById(parentTaskId);if(!gradeUI.parentOpen||!task||!targetIds(task).includes(guardianId))return null;const records=latestRows(store.submissions.filter(row=>row.taskId===task.id&&row.studentId===guardianId)).filter(row=>row.questions?.length),record=records[gradeUI.page],q=record?.questions.find(question=>question.id===gradeUI.q);return q&&grading.isResultReleased(q)&&(learningUI.mode!=='tutor'||grading.canUseAIExplanation(q))?{task,record,q,studentId:guardianId}:null;}
-
+  function parentTutorContext(){const context=parentQuestionContext();return context&&grading.canUseAIExplanation(context.q)?context:null;}
   function gradePaper(record,selected,parent){const src=photoPath(record,selected);if(!src)return '<p class="hp-muted">原图暂不可用，仍可从下方题目入口查看结果。</p>';const aiMarked=record.questions.some(q=>(q.aiCorrect!==undefined||q.decisionSource==='ai'||record.mock&&!q.decisionSource)&&(!parent||grading.isResultReleased(q)));const regions=record.questions.map((q,i)=>({q,region:learning().questionRegion(q,i,record.mock)})).filter(item=>item.region&&(!record.photos||(item.q.pageIndex||0)===(selected?.pageIndex||0)));return (record.mock?'<small>共用作业样张 · 班级统计为模拟数据</small>':'')+'<div class="hp-marked-paper"><img src="'+escape(src)+'" alt="学生作业原图">'+(aiMarked?'<span class="hp-ai-badge">✦ AI 批改</span>':'')+regions.map(({q,region:r})=>{const mark=learning().questionMark(q,parent);return '<button class="hp-paper-region '+mark.tone+(q.id===selected?.id?' selected':'')+'" aria-label="'+escape(q.label+'，'+mark.label+'，查看题目')+'" style="left:'+r.x*100+'%;top:'+r.y*100+'%;width:'+r.width*100+'%;height:'+r.height*100+'%" onclick="homeworkPrototype.selectGradeQuestion(&quot;'+q.id+'&quot;,'+parent+')"><span>'+escape(mark.mark)+'</span></button>';}).join('')+'</div>'+(aiMarked?'<small class="hp-ai-note">ⓘ AI 批改仅供参考，请仔细核查题目、答案和批改结果。</small>':'')+'<small>✓ 答对　× 答错　? 待复核或存疑；点击题框查看单题。</small>'+(!regions.length?'<p class="hp-muted">题目区域暂未定位，可通过下方题目入口查看。</p>':'')+'<a class="hp-text-button" href="'+escape(src)+'" target="_blank" rel="noopener">查看原图</a>';}
-
+  function parentInlineGrade(record,src){
+    const questions=record.questions||[],progress=grading.gradingProgress(questions,true),released=questions.filter(grading.isResultReleased);
+    const regions=released.map((q,i)=>({q,region:learning().questionRegion(q,questions.indexOf(q),record.mock)})).filter(item=>item.region);
+    const paper='<div class="hp-inline-paper"><img src="'+escape(src)+'" alt="已提交的作业照片，批改结果标注在原图上">'+regions.map(({q,region:r})=>{const mark=learning().questionMark(q,true);return '<button class="hp-paper-region '+mark.tone+'" aria-label="'+escape(q.label+'，'+mark.label+'，查看单题')+'" style="left:'+r.x*100+'%;top:'+r.y*100+'%;width:'+r.width*100+'%;height:'+r.height*100+'%" onclick="homeworkPrototype.openParentQuestion(&quot;'+record.itemId+'&quot;,&quot;'+q.id+'&quot;)"><span>'+escape(mark.mark)+'</span></button>';}).join('')+'</div>';
+    if(!questions.length)return '<button class="hp-paper-preview" onclick="homeworkPrototype.openPaper(this)">'+paper+'<span>点击放大查看</span></button>';
+    const state=released.length?(progress.unavailable?'部分题目已批改，其他题目待处理':''):progress.title+(progress.pending?' · 可离开页面稍后查看':'');
+    const unlocated=released.filter(q=>!regions.some(item=>item.q.id===q.id));
+    const fallback=unlocated.length?'<div class="hp-inline-question-links">'+unlocated.map(q=>'<button onclick="homeworkPrototype.openParentQuestion(&quot;'+record.itemId+'&quot;,&quot;'+q.id+'&quot;)">'+escape(q.label+' · '+grading.parentGradeLabel(q))+'</button>').join('')+'</div>':'';
+    return (state?'<div class="hp-inline-grade-status '+(released.length?'ready':'waiting')+'">'+state+'</div>':'')+paper+fallback+(released.length?'<small class="hp-inline-grade-hint">✓ 答对　× 答错 · 点击题框查看单题</small>':'');
+  }
   function parentQuestionActions(q){if(!grading.isResultReleased(q))return '';return '<div class="hp-single-cta"><button data-ui-action="primary" class="hp-primary" '+(!grading.canUseAIExplanation(q)?'disabled':'')+' onclick="homeworkPrototype.openHomeworkTutor()">'+(grading.canUseAIExplanation(q)?'AI 解题':'暂无匹配解析')+'</button></div>';}
 
   let correctionReview=null,correctionListOpen=false,correctionFilter='pending';
@@ -1189,7 +1209,10 @@ window.homeworkPrototype = (() => {
     const photo=!src?'<p class="hp-muted">原图暂不可用，请保留待复核后稍后处理。</p>':r?'<a class="hp-question-photo-crop" href="'+escape(src)+'" target="_blank" rel="noopener" aria-label="查看此学生整页原图"><img alt="当前复核学生的题目原图" src="'+escape(src)+'" style="width:'+100/r.width+'%;height:'+100/r.height+'%;left:'+(-100*r.x/r.width)+'%;top:'+(-100*r.y/r.height)+'%" onload="this.parentElement.style.aspectRatio=(this.naturalWidth*'+r.width+')/(this.naturalHeight*'+r.height+')"></a>':'<img class="hp-original" src="'+escape(src)+'" alt="当前复核学生的作业原图">';
     return '<div class="hp-source-mask"><section class="hp-grade-dialog hp-review-dialog" role="dialog" aria-modal="true" aria-label="对照原图复核"><header class="hp-review-heading"><div><h2>对照原图复核</h2><small>'+escape(q.label)+' · 仅处理当前学生</small></div><button aria-label="关闭复核" onclick="homeworkPrototype.closeGradeReview()">×</button></header><div class="hp-review-scroll"><label class="hp-review-student">当前学生<select aria-label="选择学生" onchange="homeworkPrototype.review(&quot;'+task.id+'&quot;,&quot;'+q.id+'&quot;,undefined,this.value)">'+pending.map(row=>{const stu=students.find(v=>v.id===row.studentId);return '<option value="'+row.studentId+'" '+(row.studentId===record.studentId?'selected':'')+'>'+escape(stu?.name||row.studentId)+' · '+escape(classes.find(v=>v.id===stu?.classId)?.name||'')+'</option>';}).join('')+'</select></label>'+photo+(record.mock?'<small>共用作业样张 · 仅用于演示，学生之间的判定为模拟数据</small>':'')+'<div class="hp-review-ai"><div><strong>AI 原始判定</strong><p>'+ (typeof q.aiCorrect==='boolean'?(q.aiCorrect?'✓ 答对':'× 答错'):!q.aiUnavailable&&!q.reviewReason&&q.decisionSource!=='teacher'?(q.correct?'✓ 答对':'× 答错'):'原判未留存')+'</p><small>AI 参考答案：'+escape(q.aiAnswer||(!q.reviewReason?q.answer:'未留存'))+'</small></div></div><details class="hp-review-explanation"><summary>查看解析与复核说明</summary><p>'+escape(q.explanation||q.analysis||'暂无解析')+'</p><label class="hp-field">复核说明<textarea aria-label="改判原因" oninput="homeworkPrototype.setGradeReviewReason(this.value)">'+escape(d.reason)+'</textarea></label></details>'+(d.error?'<p class="hp-grade-wrong" role="alert">'+escape(d.error)+'</p>':'')+'</div><footer class="hp-review-footer"><div class="hp-review-decisions"><button '+(!src?'disabled':'')+' class="'+(d.correct===true?'selected':'')+'" onclick="homeworkPrototype.setGradeReviewDecision(true)">✓ 判对</button><button '+(!src?'disabled':'')+' class="'+(d.correct===false?'selected wrong':'')+'" onclick="homeworkPrototype.setGradeReviewDecision(false)">× 判错</button><button onclick="homeworkPrototype.holdGradeReview()">暂缓本题</button></div><div class="hp-review-save">'+(q.parentFeedback?.status==='pending'?'<button data-ui-action="secondary" class="hp-secondary" onclick="homeworkPrototype.keepFeedbackDecision()">维持原判并回复</button>':'')+'<button data-ui-action="primary" class="hp-secondary" onclick="homeworkPrototype.confirmGradeReview()">保存返回</button><button data-ui-action="primary" class="hp-primary" onclick="homeworkPrototype.confirmGradeReview(true)">'+(pending.some(row=>row.studentId!==record.studentId&&row.questions.some(v=>v.id===q.id&&v.state==='review'))?'保存并下一位':'保存并完成')+'</button></div><small>保存即更新统计和家长结果。</small></footer></section></div>';
   }
-
+  function gradeReleaseDialog(task) {
+    if(!gradeReleaseOpen)return '';
+    return '<div class="hp-source-mask"><section class="hp-grade-dialog" role="dialog" aria-modal="true" aria-label="确认开放批改结果"><h2>核对统计并开放</h2><p>当前有效判定 '+summary(task).graded+' 题次，待复核 '+summary(task).review+' 题次。待复核不算对错，也不开放旧判定。</p><p>开放范围：'+escape(task.classIds.map(id=>classes.find(c=>c.id===id)?.name||id).join('、'))+'。仅向这些班级对应家长开放已确认的结果、答案与解析；其他班级保持原状态，待处理和待复核题目继续保留。</p><button data-ui-action="primary" class="hp-primary" onclick="homeworkPrototype.confirmGradeRelease()">确认开放</button><button data-ui-action="secondary" class="hp-secondary" onclick="homeworkPrototype.closeGradeRelease()">暂不开放</button></section></div>';
+  }
   let rosterTouch = null;
   const rosterTabs = [{id:'all',label:'全部'},{id:'completed',label:'已交齐'},{id:'partial',label:'未交齐'},{id:'unsubmitted',label:'未提交'}];
   const rosterMatches = (row,filter) => filter==='all'||filter==='completed'&&row.status==='completed'||filter==='missing'&&row.status!=='completed'||filter==='unsubmitted'&&row.status==='missing'||filter==='partial'&&row.status==='partial';
@@ -1231,7 +1254,7 @@ window.homeworkPrototype = (() => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="760" viewBox="0 0 600 760"><rect width="600" height="760" fill="#dee8e9"/><rect x="38" y="28" width="524" height="704" rx="10" fill="#fffefa" stroke="#cad6d2"/><text x="70" y="92" font-family="sans-serif" font-size="26" fill="#36485a">数学练习 · 演示样张</text><text x="70" y="133" font-family="sans-serif" font-size="19" fill="#6f8391">姓名：${safeName}</text><path d="M70 155H530M70 355H530M70 555H530" stroke="#d4dfe5"/><text x="74" y="215" font-family="sans-serif" font-size="24" fill="#32475d">1. 分数计算</text><text x="100" y="275" font-family="sans-serif" font-size="31" fill="#405c79">${firstAnswer}</text><text x="74" y="415" font-family="sans-serif" font-size="24" fill="#32475d">2. 应用题</text><text x="100" y="475" font-family="sans-serif" font-size="31" fill="#405c79">${secondAnswer}</text><text x="70" y="651" font-family="sans-serif" font-size="20" fill="#c96f6f">仅用于原型演示，非真实学生作业</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   };
-
+  const submissionTime=value=>value?String(value).slice(String(value).startsWith(String(new Date().getFullYear()))?5:0,16):'时间未记录';
   function studentSubmissionHistory(task,item,studentId) {
     const records=store.submissions.filter(record=>record.taskId===task.id&&record.itemId===item.id&&record.studentId===studentId).sort((a,b)=>(b.version||1)-(a.version||1));
     if(records.length<2)return '';
