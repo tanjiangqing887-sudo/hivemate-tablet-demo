@@ -3,5 +3,5 @@
   "built_at": "2026-12-03",
   "source_commit": "279603ffdaca789dc907c6127b480b24068378a7",
   "edition": "HiveMate 三端交互演示",
-  "entry_gate": "browser-password-v1"
+  "entry_gate": "browser-password-v2"
 }
