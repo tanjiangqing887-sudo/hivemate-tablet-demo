@@ -1,11 +1,15 @@
 {
-  "edition": "workbench-demo",
+  "release": "4187-20261204-01",
   "source_project": "hivemate-workbench-demo",
   "source_port": 4187,
-  "served_index_sha256": "977d4cb626c1d325bddda39859447d1c66d66c115f0797cfd376ed01945b3ac9",
-  "served_entry": "index-CpVzOB2q.js",
-  "built_at": "2026-12-03",
-  "entry_gate": "browser-password-v2",
-  "optimization": "lossless WebP + sample photo ZIP",
-  "source_repository": "tanjiangqing887-sudo/hivemate-tablet"
+  "source_commit": "f3889b5b404d7f43a351d5833f46d1fb80ebe4e0",
+  "source_digest": "3d847daf3338ad69564ede62cf573ee73e2082deb183ce6a79037dcf19d32306",
+  "build_entry": "index-CFGYUHYC.js",
+  "build_index_sha256": "b622040139e0f78d0fcbcf841aa431c1ff5902178d5251c673eed363b5e60c75",
+  "entry_gate": "demo-access-4187-20261204-01.js",
+  "roles": {
+    "teacher": "?teacher-workspace=1&release=4187-20261204-01",
+    "student": "?preview-role=student&release=4187-20261204-01",
+    "parent": "?preview-role=parent&release=4187-20261204-01"
+  }
 }
