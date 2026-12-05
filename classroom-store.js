@@ -213,6 +213,18 @@
   function collectOpenRounds(r,except){
     r.rounds.filter(q=>q.id!==except&&['micro','post'].includes(q.kind)&&q.status==='open').forEach(q=>q.status='collected');
   }
+  function practiceRound(r,taskId){
+    const session=r.sessions.at(-1)?.id,task=r.tasks.find(t=>t.id===taskId);
+    if(!task)return null;
+    const direct=r.rounds.filter(q=>q.kind==='micro'&&q.taskId===taskId&&q.sessionId===session).at(-1);
+    if(direct)return direct;
+    // Older worksheet rounds deliberately have no taskId. Reuse only an exact,
+    // unambiguous published snapshot; retain all distinct worksheet instances.
+    const fingerprint=t=>JSON.stringify([t.stem,t.options||[],t.correctOption||'',t.maxScore??null,t.answer||'',t.analysis||'',t.stemImages||[]]);
+    const signature=fingerprint(task);
+    if(r.tasks.filter(t=>fingerprint(t)===signature).length!==1)return null;
+    return r.rounds.filter(q=>q.kind==='micro'&&q.worksheetId&&!q.taskId&&q.sessionId===session&&fingerprint(q)===signature).at(-1)||null;
+  }
   function releaseRound(room, config, batch=false) {
     const {kind}=config;
     const publishedTask=kind==='micro'&&room.tasks.find(t=>t.id===config.taskId);
@@ -322,7 +334,7 @@
     if(!session||session.id!==sessionId||activity?.kind!=='interactive'||!validInteractiveApp(resource?.app))throw Error('活动或课堂场次已变化，请重新进入。');
     return {session,activity,resource,state:activityState(r)};
   }
-  const api={pickStudent,participationCandidates,participationState,submissionState,activityResources,activityErrors,activityState,inquirySpec,predictionOf,inquirySummary,isRecipient,eligibleStudents,groups,KEY,IDENTITY,EVENT,read,roster,classes,attempts,latest,summary,learning,publish,knowledge,taskState,nextRound,
+  const api={practiceRound,pickStudent,participationCandidates,participationState,submissionState,activityResources,activityErrors,activityState,inquirySpec,predictionOf,inquirySummary,isRecipient,eligibleStudents,groups,KEY,IDENTITY,EVENT,read,roster,classes,attempts,latest,summary,learning,publish,knowledge,taskState,nextRound,
     identity(){return roster.find(s=>s.id===localStorage.getItem(IDENTITY))||roster[0];},
     setIdentity(sid){if(!roster.some(s=>s.id===sid))throw Error('请选择有效学生。');localStorage.setItem(IDENTITY,sid);host.dispatchEvent(new Event(EVENT));},
     renameCourse(rid,title){return write(db=>{const room=roomOf(db,rid);if(typeof title!=='string'||!title.trim()||title.trim().length>100)throw Error('请填写100字以内的课程名称。');room.title=title.trim();});},
@@ -448,6 +460,30 @@
         state.paused=!!paused;
       });
     },
+    // Unified classroom uses explicit scopes. Legacy release/activity sequencing stays intact.
+    releasePractice(rid,input){return write(db=>{
+      const r=roomOf(db,rid),session=r.sessions.at(-1);
+      if(r.status!=='live'||!session||session.id!==input.sessionId||r.revision!==input.revision)throw Error('课堂场次或版本已变化，请重新核对。');
+      if(!input.reviewed||!Array.isArray(input.taskIds)||!input.taskIds.length||new Set(input.taskIds).size!==input.taskIds.length)throw Error('请核对题目与发放范围。');
+      const tasks=input.taskIds.map(taskId=>{const t=r.tasks.find(t=>t.id===taskId);if(!t||!t.reviewed||!t.stem?.trim()||!t.answer?.trim()||!t.analysis?.trim())throw Error('题目尚未审核或已变更，请返回备课核对。');return t;});
+      return tasks.map(t=>{
+        const existing=practiceRound(r,t.id);
+        if(existing){if(existing.status==='withdrawn')throw Error('本题已撤回，请重新备课发布。');return existing.id;}
+        if(r.activities?.some(a=>a.taskId===t.id))throw Error('此题属于已编排活动，请从课堂活动开放。');
+        const page=r.lessonDeck?.pages.find(p=>p.kind==='practice'&&p.taskId===t.id);
+        return releaseRound(r,{...clone(t),kind:'micro',taskId:t.id,reviewed:true,
+          inquiryEnabled:t.questionType!=='single'&&!!input.inquiryEnabled,
+          hintLimit:Math.min(r.versions.at(-1)?.hintLevel??1,t.hints?.length||0),
+          ...(page?{sourcePageId:page.id,sourcePageTitle:page.title,deckId:r.lessonDeck.id,deckVersion:r.lessonDeck.version}:{})},true);
+      });
+    });},
+    controlPractice(rid,input){return write(db=>{
+      const r=roomOf(db,rid),session=r.sessions.at(-1);
+      if(r.status!=='live'||session?.id!==input.sessionId||r.revision!==input.revision)throw Error('请在原场课堂中操作，课堂版本已变化。');
+      if(!['open','paused','collected'].includes(input.status)||!Array.isArray(input.roundIds)||!input.roundIds.length||new Set(input.roundIds).size!==input.roundIds.length)throw Error('请选择有效题目与状态。');
+      const rounds=input.roundIds.map(qid=>{const q=roundOf(r,qid);if(q.sessionId!==session.id||!['micro','post'].includes(q.kind)||q.status==='withdrawn')throw Error('所选题目不属于本场可操作任务。');if(input.status==='open'&&!activityAcceptsAnswers(r,q))throw Error('请先从课堂活动开放本项。');if(input.status!=='open'&&!['open','paused'].includes(q.status))throw Error('题目状态已变化，请重新核对。');return q;});
+      rounds.forEach(q=>{q.status=input.status;});
+    });},
     release(rid,config){return write(db=>{if(config.sourceActivityId)throw Error('请从已发布活动开放任务。');return releaseRound(roomOf(db,rid),config);});},
     publishReview(rid,input){return write(db=>{const r=roomOf(db,rid);if(r.status==='withdrawn')throw Error('课程已撤回。');const parent=roundOf(r,input.sourceRoundId);if(parent.status==='withdrawn')throw Error('来源任务已撤回。');if(!input.reviewed||!input.text?.trim())throw Error('请审核讲评内容。');if(input.recipientIds&&(!input.recipientIds.length||input.recipientIds.some(sid=>!r.roster.some(s=>s.id===sid)||!isRecipient(r,null,sid))))throw Error('请选择有效接收学生。');const existing=(r.teachingReviews||[]).find(x=>x.draftId===input.draftId);if(existing)return existing.id;const review={...clone(input),id:id(),at:now()};(r.teachingReviews||=[]).push(review);return review.id;});},
     control(rid,qid,status){return write(db=>{const r=roomOf(db,rid),q=roundOf(r,qid);if(!['open','paused','collected','withdrawn'].includes(status))throw Error('任务状态无效。');if(q.status==='withdrawn')throw Error('已撤回任务不能重新开放，请发布新任务。');if(status==='open'&&q.kind==='preview'&&r.status!=='ready')throw Error('开课后请发布课堂任务，课前导学保留回看。');if(status==='open'&&['micro','post'].includes(q.kind)){if(!activityAcceptsAnswers(r,q))throw Error('请先在课堂活动中开放本项。');if(r.status!=='live')throw Error('请先开始课堂。');collectOpenRounds(r,qid);}q.status=status;});},
