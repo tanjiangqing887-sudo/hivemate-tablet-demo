@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="120" height="120">
+  <title>HiveMate 三方共学</title>
+  <path fill="#2864F5" fill-opacity=".22" d="m24 3 10.4 6v12L24 27l-10.4-6V9Z" />
+  <path fill="none" stroke="#2864F5" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" d="m24 3 10.4 6v12l10.4 6v12l-10.4 6L24 39l-10.4 6-10.4-6V27l10.4-6V9ZM13.6 21 24 27l10.4-6M24 27v12" />
+</svg>

@@ -1,0 +1,10 @@
+{
+  "id": "induction-lenz",
+  "version": 1,
+  "author": "HiveMate",
+  "runtime": "Three.js r160 / MIT",
+  "bytes": 566038,
+  "sha256": "a5ca890235b627c1226a36ead53f31be31736c1cc0b0de8c31c96d503a6f5e3a",
+  "source": "courseware/induction-lab",
+  "standalone": true
+}

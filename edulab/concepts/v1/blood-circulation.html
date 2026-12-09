@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跟随一滴血，走完两个循环</title><style>:root{--accent:#356fe7;--ink:#172b49;--muted:#64748b;--line:#e5ebf4;--soft:#edf3fd;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#f6f9fe;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #dbe4f0;border-radius:10px;min-height:40px;padding:8px 13px;color:var(--ink);background:#fff;line-height:1.5}button:hover{background:#f1f5fb}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #6d9bea;outline-offset:3px}button[aria-pressed=true],button[aria-current=step]{color:var(--accent);border-color:var(--accent);background:var(--soft);font-weight:600}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{filter:brightness(.95);background:var(--accent)}button:disabled{opacity:.5;cursor:default}.lesson-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:22px 26px 18px;border-bottom:1px solid var(--line);background:#fff}.eyebrow{font-size:11px;letter-spacing:1px;color:var(--accent);font-weight:650}.lesson-header h1{font-size:24px;line-height:1.45;margin:5px 0 6px;letter-spacing:-.4px}.lesson-header p{font-size:12px;line-height:1.8;color:var(--muted);max-width:720px;margin:0}.demo-label{font-size:11px;color:var(--accent);white-space:nowrap;background:var(--soft);padding:6px 9px;border-radius:7px}main{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:16px;max-width:1600px;margin:0 auto;padding:18px 22px}.workspace,.guide>section{background:#fff;border:1px solid var(--line);border-radius:16px}.workspace{min-width:0;align-self:start;overflow:hidden}.stage-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 0}.stage-header h2{font-size:13px;margin:0}.stage-tip{color:var(--muted);font-size:10px;text-align:right}.stage{position:relative;height:390px;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#edf4ff66,transparent 70%)}.stage canvas,.stage>svg{width:100%;height:100%;display:block}.stage:not(.language-stage) svg text{font-family:inherit;fill:var(--ink)}.readouts{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}.metric{flex:1;min-width:100px;border-radius:10px;padding:9px 11px;background:#f4f7fc}.metric span{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}.metric strong{font-size:15px;font-weight:650;line-height:1.5}.topic-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 16px 14px}.topic-controls label{display:flex;align-items:center;gap:8px;font-size:12px;flex-wrap:wrap}.topic-controls input[type=range]{width:130px;max-width:100%;accent-color:var(--accent)}.transport{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:13px 16px;border-top:1px solid var(--line);background:#fafcff}.timeline{display:grid;grid-template-columns:auto minmax(70px,1fr) 52px;gap:10px;align-items:center;flex:1;min-width:220px;font-size:11px;color:var(--muted)}.timeline input{width:100%;accent-color:var(--accent);min-height:32px;cursor:pointer}.timeline output{font-variant-numeric:tabular-nums;text-align:right}.boundary{font-size:10px;color:#708096;line-height:1.8;padding:0 16px 12px;margin:9px 0 0}.guide{display:flex;flex-direction:column;gap:12px;min-width:0}.guide>section{padding:16px}.guide h2{font-size:14px;line-height:1.7;margin:0 0 10px}.predict h2{margin-top:7px;font-size:13px}.predict #options{display:grid;gap:6px;margin:0 0 10px}.predict #options button{text-align:left;min-height:36px;font-size:11px;padding:7px 10px}.predict #reveal{font-size:11px;min-height:32px;padding:6px 10px;color:var(--accent)}#explanation{font-size:11px;line-height:1.8;background:var(--soft);border-radius:8px;padding:10px;margin:10px 0 0}.guide #steps{display:flex;gap:6px;flex-direction:column}.guide #steps button{text-align:left;min-height:36px;padding:7px 9px;font-size:11px;border-color:transparent}.guide #steps button span{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;background:#f0f4fa;color:var(--muted);margin-right:7px;font-size:10px}.step-note,.observe p{font-size:11px;line-height:1.9;color:var(--muted);margin:10px 0 0}.observe label{display:block;font-size:11px;margin-top:12px}.observe textarea{display:block;width:100%;margin-top:6px;border:1px solid #dbe4f0;border-radius:8px;resize:vertical;padding:9px;font-size:12px;line-height:1.7}.observe #notes-status{font-size:10px}footer{padding:0 24px 22px;max-width:1600px;margin:auto;font-size:10px;color:var(--muted);line-height:1.8}footer summary{cursor:pointer}footer p{max-width:1000px}footer a{color:var(--accent)}.annotation{position:absolute;left:18px;top:12px;font-size:11px;color:var(--muted);pointer-events:none}.color-key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.stage-error{margin:40px;padding:20px;border:1px solid #e7b8b8;border-radius:12px;color:#9c3939}.screen-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}@media(min-width:1400px){.stage{height:470px}main{grid-template-columns:minmax(0,1fr) 304px}}@media(max-width:850px){main{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}.lesson-header{padding:16px 18px}.lesson-header h1{font-size:21px}.guide{display:grid;grid-template-columns:1fr 1fr;align-items:start}.guide .observe{grid-column:1/-1}.stage{height:380px}}@media(max-width:520px){.lesson-header{padding:14px 14px 12px}.lesson-header h1{font-size:19px}.demo-label{display:none}.lesson-header p{font-size:11px}.stage{height:300px}.stage-header{padding:12px 12px 0}.stage-header h2{font-size:12px}.stage-tip{font-size:9px}.readouts{padding:0 10px 10px;gap:6px}.metric{min-width:82px;padding:8px}.metric strong{font-size:13px}.metric span{font-size:9px}.topic-controls{padding:0 10px 12px;gap:6px}.topic-controls button{font-size:11px;min-height:36px;padding:7px 10px}.transport{padding:10px;gap:6px}.timeline{flex-basis:100%;min-width:0;grid-template-columns:auto minmax(60px,1fr) 48px}.guide{grid-template-columns:1fr}.guide .observe{grid-column:auto}.guide>section{padding:14px}.boundary{font-size:10px;padding:0 12px 10px}.stage-header .stage-tip{max-width:150px}footer{padding:0 16px 18px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Resource details own the viewport; keep the controls reachable as content scrolls. */
+.resource-embed body{padding-bottom:var(--lesson-control-space,100px)}
+.resource-embed .lesson-header{display:none}
+.resource-embed .lesson-controls .transport{position:fixed;inset:auto 0 0;z-index:20;margin:0;padding:10px 22px;background:#fff;border-top:1px solid #e2e9f2;box-shadow:0 -5px 18px #233c6010}
+@media(max-width:520px){.resource-embed .lesson-controls .transport{padding:8px 12px}.resource-embed .lesson-controls .transport>button{min-height:40px}}
+</style></head>
+<body>
+<header class="lesson-header"><div><div class="eyebrow" id="subject"></div><h1 id="title"></h1><p id="goal"></p></div><span class="demo-label">互动教学示例</span></header>
+<main>
+ <section class="workspace" aria-label="动态模型与操作">
+  <div class="stage-header"><h2 id="stage-title">观察与操作</h2><span class="stage-tip" id="stage-tip"></span></div>
+  <div id="stage" class="stage"></div>
+  <div id="readouts" class="readouts" aria-live="off"></div>
+  <div class="lesson-controls" id="lesson-controls"><div id="topic-controls" class="topic-controls"></div>
+  <div class="transport"><button id="play" class="primary" type="button">播放演示</button><button id="reset" type="button">重置</button><label class="timeline" for="progress"><span id="progress-label">演示进程</span><input id="progress" type="range" min="0" max="1000" step="1" value="0"><output id="progress-value" for="progress"></output></label></div>
+  </div><p class="boundary" id="boundary"></p>
+ </section>
+ <aside class="guide" aria-label="学习引导">
+  <section class="predict"><span class="eyebrow">先预测，再观察</span><h2 id="question"></h2><div id="options"></div><button id="reveal" type="button">查看解释</button><p id="explanation" role="status" hidden></p></section>
+  <section><h2>分步观察</h2><nav id="steps" aria-label="观察步骤"></nav><p id="step-note" class="step-note"></p></section>
+  <section class="observe"><h2>说说你的发现</h2><p id="observe"></p><label for="notes">我的观察<textarea id="notes" rows="3" maxlength="2000" placeholder="用模型中的变化支持你的解释……"></textarea></label><p id="notes-status" role="status">观察仅保存在本机，不提交或评价。</p></section>
+ </aside>
+</main>
+<footer><details><summary>课件来源与模型说明</summary><p id="basis"></p><ul id="references"></ul><p>本课件由 HiveMate 按 EduLab 的数据驱动、先预测与分步探究流程扩展生成。示例操作不写入学生成绩或课堂提交。</p><a href="https://github.com/wy51ai/edulab" target="_blank" rel="noopener noreferrer">EduLab · Apache-2.0</a></details></footer>
+<script id="lesson-data" type="application/json">{"id": "blood-circulation", "title": "跟随一滴血，走完两个循环", "shortTitle": "血液循环", "subject": "生物", "grade": "七年级", "accent": "#cb5572", "duration": 24, "initial": 0, "goal": "追踪一滴血经过心腔、肺和身体组织的路径，区分肺循环、体循环以及血液含氧状态的变化。", "question": "从右心室流出的血液，接下来先到哪里？", "options": ["经主动脉到全身组织", "经肺动脉到肺", "直接进入左心室", "经肺静脉回到肺"], "answer": 1, "explanation": "路径为右心室→肺动脉→肺部毛细血管→肺静脉→左心房。随后经左心室进入体循环。动脉、静脉按血流相对心脏的方向命名。", "steps": [["右心接收回流", "跟随标记血滴从右心房进入右心室。", 0.03], ["肺循环交换气体", "沿肺动脉到肺，随后经肺静脉返回左心房。", 0.3], ["左心送向身体", "左心房→左心室→主动脉→身体组织。", 0.58], ["回到右心", "经过身体组织后，经静脉回流至右心房。", 0.88]], "observe": "为什么肺动脉用蓝色、肺静脉用红色？请用血流方向和含氧状态分别解释，不要只按颜色判断动静脉。", "boundary": "红蓝仅区分含氧相对水平，血液本身不是蓝色。图为展开的路径示意，非解剖比例；面对人体时图左为人体右侧。标记血滴用于追踪路径，不表示整批血液同步完成一次心搏。", "basis": "沿EduLab分步追踪与连续参数实验流程扩展；循环路线核对参考美国NHLBI。", "references": [["血流通过心脏的路径：NHLBI", "https://www.nhlbi.nih.gov/health/heart/blood-flow"]]}</script><script>(function(root){
+ 'use strict';
+ const TAU=Math.PI*2;
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+ const mix=(a,b,t)=>a+(b-a)*t;
+ const triangle=x=>1-Math.abs(((x%2)+2)%2-1);
+ function circleMetrics(n,r){return {area:Math.PI*r*r,halfCircumference:Math.PI*r,height:r,triangleArea:n*r*r*Math.sin(TAU/n)/2,ratio:n*Math.sin(TAU/n)/TAU};}
+ function conic(tilt){const k=Math.tan(tilt*Math.PI/180),a=1-k*k;return {tilt,k,a,name:Math.abs(tilt)<1e-8?'圆':Math.abs(a)<1e-8?'抛物线':a>0?'椭圆':'双曲线'};}
+ function conicPoints(tilt,limit=4,count=1000){const {k}=conic(tilt);return Array.from({length:count+1},(_,i)=>{const t=TAU*i/count,d=1-k*Math.cos(t);if(Math.abs(d)<1e-7)return null;const z=1/d;if(Math.abs(z)>limit)return null;return [z*Math.cos(t),z*Math.sin(t),z];});}
+ function wave(x,t,amplitude,frequency){const speed=1,lambda=speed/frequency;return {x,y:amplitude*Math.sin(TAU*(x/lambda-frequency*t)),lambda,speed};}
+ function particles(heat,time){const h=clamp(heat),solidLiquid=clamp((h-.22)/.2),liquidGas=clamp((h-.62)/.2);return Array.from({length:36},(_,i)=>{const col=i%6,row=Math.floor(i/6),a=i*2.399963;
+  const s=[.3+col*.08+Math.sin(time*3+a)*.003,.44+row*.07+Math.cos(time*3.4+a)*.003];
+  const l=[.16+col*.132+Math.sin(time*.8+a)*.07,.57+row*.056+Math.cos(time*1.2+a)*.045];
+  const g=[.03+.94*triangle(i*.173+time*(.14+(i%5)*.025)),.04+.92*triangle(i*.293+time*(.12+(i%7)*.021))];
+  return {id:i,x:mix(mix(s[0],l[0],solidLiquid),g[0],liquidGas),y:mix(mix(s[1],l[1],solidLiquid),g[1],liquidGas),radius:6};
+ });}
+ const bloodPaths=[
+  {name:'右心房 → 右心室',color:'blue',points:[[390,235],[390,260],[390,310],[390,335]]},
+  {name:'右心室 → 肺动脉 → 肺',color:'blue',points:[[390,335],[260,310],[180,220],[215,115]]},
+  {name:'肺部毛细血管：含氧相对水平升高',color:'exchange-lung',points:[[215,115],[300,25],[540,25],[625,115]]},
+  {name:'肺 → 肺静脉 → 左心房',color:'red',points:[[625,115],[660,180],[580,200],[545,235]]},
+  {name:'左心房 → 左心室',color:'red',points:[[545,235],[545,260],[545,310],[545,335]]},
+  {name:'左心室 → 主动脉 → 身体组织',color:'red',points:[[545,335],[675,330],[750,400],[675,465]]},
+  {name:'身体组织毛细血管：含氧相对水平降低',color:'exchange-body',points:[[675,465],[590,535],[340,535],[260,465]]},
+  {name:'身体组织 → 静脉 → 右心房',color:'blue',points:[[260,465],[160,410],[200,300],[390,235]]}
+ ];
+ function bezier(points,t){const s=1-t;return [0,1].map(j=>s*s*s*points[0][j]+3*s*s*t*points[1][j]+3*s*t*t*points[2][j]+t*t*t*points[3][j]);}
+ function bloodAt(u){const a=((u%1)+1)%1*8,i=Math.floor(a),t=a-i,path=bloodPaths[i];return {i,t,path,point:bezier(path.points,t),oxygen:path.color==='red'?1:path.color==='blue'?0:path.color==='exchange-lung'?t:1-t};}
+ function moon(u){const phase=((u%1)+1)%1,theta=TAU*phase;const names=['新月','娥眉月','上弦月','盈凸月','满月','亏凸月','下弦月','残月'];return {phase,theta,fraction:(1-Math.cos(theta))/2,days:phase*29.53,name:names[Math.round(phase*8)%8],sun:[Math.sin(theta),-Math.cos(theta)]};}
+ const api={TAU,clamp,mix,triangle,circleMetrics,conic,conicPoints,wave,particles,bloodPaths,bezier,bloodAt,moon};
+ root.EduLabConceptModels=api;
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+
+(function(){
+ 'use strict';
+ const C=JSON.parse(document.getElementById('lesson-data').textContent),M=globalThis.EduLabConceptModels;
+ const $=id=>document.getElementById(id),TAU=M.TAU;
+ if(new URLSearchParams(location.search).get('embed')==='resource'){
+  document.documentElement.classList.add('resource-embed');
+  $('stage-title').textContent=C.title;
+  new ResizeObserver(entries=>{const height=Math.ceil(entries[0].target.getBoundingClientRect().height);document.documentElement.style.setProperty('--lesson-control-space',height+'px');}).observe($('play').closest('.transport'));
+ }
+ const S={u:C.initial,playing:false,step:0,n:8,r:3,frequency:1,amplitude:.2,trace:true,yaw:.58,heat:.12,time:0,choice:null,narrow:false,variant:C.variants?.[0]?.[0]||''};
+ let frame=0,last=0,dirty=true,metricsKey='',notesTimer;
+ document.documentElement.style.setProperty('--accent',C.accent);
+ for(const [id,value] of Object.entries({subject:C.subject+' · '+C.grade,title:C.title,goal:C.goal,question:C.question,explanation:C.explanation,observe:C.observe,boundary:C.boundary,basis:C.basis}))$(id).textContent=value;
+ (C.references||[]).forEach(([name,url])=>{const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=name;a.target='_blank';a.rel='noopener noreferrer';li.append(a);$('references').append(li);});
+ C.options.forEach((text,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+text;b.setAttribute('aria-pressed','false');b.onclick=()=>{S.choice=i;[...$('options').children].forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));$('explanation').hidden=true;};$('options').append(b);});
+ $('reveal').onclick=()=>{$('explanation').hidden=false;$('explanation').textContent=(S.choice===null?'先想一想，再对照模型：':S.choice===C.answer?'你的预测与本模型一致。':'再对照模型核对你的预测。')+C.explanation;};
+ C.steps.forEach(([name,note,u],i)=>{const b=document.createElement('button');b.type='button';const num=document.createElement('span');num.textContent=i+1;b.append(num,document.createTextNode(name));b.onclick=()=>{S.step=i;pause();S.u=u;if(C.id==='states-matter')S.heat=u;if(C.id==='circle-area'&&i===0)S.n=8;if(C.id==='circle-area'&&i===2)S.n=64;syncSteps();buildControls();invalidate();};$('steps').append(b);});
+ function syncSteps(){[...$('steps').children].forEach((b,i)=>{if(i===S.step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});$('step-note').textContent=C.steps[S.step][1];}
+ function followPosition(){if(C.languageModel)S.step=Math.min(3,Math.floor(S.u*4));if(C.id==='conic-sections'){const deg=S.u*65;S.step=deg<.01?0:deg<44?1:deg<=46?2:3;}if(C.id==='states-matter')S.step=S.heat<.32?0:S.heat<.72?1:2;if(C.id==='blood-circulation')S.step=S.u<.125?0:S.u<.5?1:S.u<.8?2:3;if(C.id==='moon-phases')S.step=Math.round(S.u*4)%4;syncSteps();}
+ syncSteps();
+ const noteKey='hivemate:edulab-concepts:v1:'+C.id+':notes';
+ try{$('notes').value=localStorage.getItem(noteKey)||'';}catch{$('notes-status').textContent='本机存储不可用，可在此编辑，离开前请自行保留。';}
+ $('notes').oninput=()=>{clearTimeout(notesTimer);notesTimer=setTimeout(()=>{try{localStorage.setItem(noteKey,$('notes').value);$('notes-status').textContent='观察已保存在本机；未提交或评价。';}catch{$('notes-status').textContent='保存失败，当前文字仍保留。';}},400);};
+ function pause(){S.playing=false;last=0;$('play').textContent='播放演示';}
+ function invalidate(){dirty=true;if(!frame)frame=requestAnimationFrame(tick);}
+ function tick(now){frame=0;if(S.playing){const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(C.id==='states-matter'){S.time+=dt;S.u=(S.u+dt/C.duration)%1;S.heat=S.u;}else S.u+=dt/C.duration;if(S.u>1){if(['wave-motion','blood-circulation','moon-phases'].includes(C.id))S.u%=1;else{S.u=1;pause();}}dirty=true;}
+  if(dirty){dirty=false;try{if(S.playing)followPosition();render();}catch(e){pause();$('stage').textContent='模型显示暂时失败，请刷新本课件重试。';console.error(e);}}
+  if(S.playing)frame=requestAnimationFrame(tick);
+ }
+ $('play').onclick=()=>{if(S.playing)pause();else{if(S.u>=1)S.u=0;S.playing=true;last=0;$('play').textContent='暂停演示';}invalidate();};
+ $('reset').onclick=()=>{pause();Object.assign(S,{u:C.initial,step:0,time:0,heat:C.initial,n:8,r:3,frequency:1,amplitude:.2,trace:true,yaw:.58,choice:null,variant:C.variants?.[0]?.[0]||''});$('explanation').hidden=true;[...$('options').children].forEach(b=>b.setAttribute('aria-pressed','false'));syncSteps();buildControls();invalidate();};
+ $('progress').value=Math.round(S.u*1000);$('progress').oninput=e=>{pause();S.u=Number(e.target.value)/1000;if(C.id==='states-matter')S.heat=S.u;followPosition();invalidate();};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+ window.addEventListener('pagehide',()=>{pause();cancelAnimationFrame(frame);frame=0;clearTimeout(notesTimer);try{localStorage.setItem(noteKey,$('notes').value);}catch{}});
+ function buttons(label,values,current,action){const group=document.createElement('div');group.setAttribute('role','group');group.setAttribute('aria-label',label);group.style.cssText='display:flex;flex-wrap:wrap;gap:6px';values.forEach(([value,text])=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.dataset.value=String(value);b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>{pause();action(value);followPosition();buildControls();invalidate();};group.append(b);});$('topic-controls').append(group);}
+ function syncControlStates(){for(const group of $('topic-controls').querySelectorAll('[role=group]')){const label=group.getAttribute('aria-label');let current=null;if(label==='对照情境')current=S.variant;if(label==='扇形片数')current=S.n;if(label==='典型截面')current=S.u*65;if(label==='红点轨迹')current=S.trace;if(label==='比较物态')current=S.heat;if(label==='定位循环')current=S.u;if(label==='典型月相')current=S.u;for(const b of group.children){const active=typeof current==='number'?Math.abs(Number(b.dataset.value)-current)<1e-7:String(current)===b.dataset.value;b.setAttribute('aria-pressed',String(active));}}}
+ function slider(name,min,max,step,value,action){const l=document.createElement('label'),i=document.createElement('input'),o=document.createElement('output');l.append(document.createTextNode(name));Object.assign(i,{type:'range',min,max,step,value});i.setAttribute('aria-label',name);o.textContent=value;l.append(i,o);i.oninput=()=>{pause();o.textContent=i.value;action(Number(i.value));invalidate();};$('topic-controls').append(l);}
+ function buildControls(){$('topic-controls').replaceChildren();
+  if(C.languageModel)buttons('对照情境',C.variants,S.variant,v=>{S.variant=v;if(C.languageModel==='prepositions')S.u=0;});
+  if(C.id==='circle-area'){buttons('扇形片数',[[8,'8片'],[16,'16片'],[32,'32片'],[64,'64片']],S.n,n=>S.n=n);slider('圆的半径（厘米）',1,5,.5,S.r,r=>S.r=r);}
+  if(C.id==='conic-sections'){buttons('典型截面',[[0,'0° 圆'],[30,'30° 椭圆'],[45,'45° 抛物线'],[60,'60° 双曲线']],Math.round(S.u*65),deg=>S.u=deg/65);slider('旋转观察视角',0,180,1,Math.round(S.yaw*180/Math.PI),v=>S.yaw=v*Math.PI/180);}
+  if(C.id==='wave-motion'){slider('频率（赫兹）',.5,2,.1,S.frequency,v=>S.frequency=v);slider('振幅（米）',.1,.4,.05,S.amplitude,v=>S.amplitude=v);buttons('红点轨迹',[[true,'显示红点轨迹'],[false,'只看当前红点']],S.trace,v=>S.trace=v);}
+  if(C.id==='states-matter')buttons('比较物态',[[.12,'固态示意'],[.5,'液态示意'],[.94,'气态示意']],S.heat,v=>{S.heat=v;S.u=v;});
+  if(C.id==='blood-circulation')buttons('定位循环',[[.18,'肺循环'],[.62,'体循环'],[0,'从右心房出发']],null,v=>S.u=v);
+  if(C.id==='moon-phases')buttons('典型月相',[[0,'新月'],[.25,'上弦'],[.5,'满月'],[.75,'下弦']],S.u,v=>S.u=v);
+ }
+ buildControls();
+ function metrics(items){const key=JSON.stringify(items);if(key===metricsKey)return;metricsKey=key;$('readouts').replaceChildren(...items.map(([label,value])=>{const d=document.createElement('div');d.className='metric';const s=document.createElement('span'),b=document.createElement('strong');s.textContent=label;b.textContent=value;d.append(s,b);return d;}));}
+ const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',C.shortTitle+'动态示意图');canvas.setAttribute('role','img');$('stage').append(canvas);const ctx=canvas.getContext('2d');let dpr=1;
+ function prepare(){const w=$('stage').clientWidth,h=$('stage').clientHeight;S.narrow=w<520;dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);const k=Math.min(w/960,h/560);ctx.setTransform(k*dpr,0,0,k*dpr,(w-960*k)/2*dpr,(h-560*k)/2*dpr);ctx.lineCap='round';ctx.lineJoin='round';}
+ function line(points,color='#b5c6de',width=2,dash=[]){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
+ function circle(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,TAU);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+ function text(t,x,y,size=18,color='#526780',align='center'){ctx.fillStyle=color;ctx.font=(size>=24?'600 ':'')+(S.narrow?size*1.22:size)+'px "Microsoft YaHei",sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,x,y);}
+ function arrow(a,b,color='#9eb2cf',width=2){line([a,b],color,width);const theta=Math.atan2(b[1]-a[1],b[0]-a[0]),r=9;line([[b[0]-r*Math.cos(theta-.45),b[1]-r*Math.sin(theta-.45)],b,[b[0]-r*Math.cos(theta+.45),b[1]-r*Math.sin(theta+.45)]],color,width);}
+ function roundRect(x,y,w,h,r=10,fill='#fff',stroke='#dce5f2'){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
+ function render(){if(!C.languageModel)prepare();syncControlStates();const u=M.clamp(S.u);$('progress').value=Math.round(u*1000);let progress=Math.round(u*100)+'%';$('progress-label').textContent=C.id==='conic-sections'?'截平面倾角':C.id==='states-matter'?'相对加热程度':C.id==='wave-motion'?'演示时间':C.id==='moon-phases'?'月球公转进程':'演示进程';if(C.id==='conic-sections')progress=(u*65).toFixed(1)+'°';if(C.id==='wave-motion')progress=(u*4).toFixed(2)+'秒';$('progress-value').textContent=progress;
+  if(C.languageModel){const result=globalThis.EduLabLanguage.render($('stage'),S,C);metrics(result.metrics);$('stage-tip').textContent=result.tip;return;}
+  ({'circle-area':drawCircle,'conic-sections':drawConic,'wave-motion':drawWave,'states-matter':drawStates,'blood-circulation':drawBlood,'moon-phases':drawMoon}[C.id])();
+ }
+ function drawCircle(){const n=S.n,R=135,a=TAU/n,half=R*Math.sin(a/2),h=R*Math.cos(a/2),e=S.u*S.u*(3-2*S.u),width=n*half;
+  text(S.u<.1?'追踪同一个圆的每一片':'每一片只移动和旋转，面积保持不变',480,62,22);
+  for(let i=0;i<n;i++){const rot0=(i+.5)*a-Math.PI/2,rot1=i%2?Math.PI:0;let r1=rot1;while(r1-rot0>Math.PI)r1-=TAU;while(r1-rot0<-Math.PI)r1+=TAU;const x=M.mix(480,480-width/2+i*half,e),y=M.mix(280,i%2?230+h:230,e);ctx.save();ctx.translate(x,y);ctx.rotate(M.mix(rot0,r1,e));ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,Math.PI/2-a/2,Math.PI/2+a/2);ctx.closePath();ctx.fillStyle=i%2?'#a8c8ff':'#427ee7';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.stroke();ctx.restore();}
+  if(S.u>.8){line([[480-width/2-8,407],[480+width/2+8,407]],'#9ab2d5',2);text('底边逐渐接近半个圆周：πr',480,442,20);line([[480+width/2+35,230],[480+width/2+35,230+h]],'#9ab2d5',2);text('高 → r',480+width/2+78,280,18);}
+  text('增加片数，比较曲边与拼接轮廓',480,510,18);const v=M.circleMetrics(n,S.r);metrics([['扇形总面积（不变）',(v.area).toFixed(2)+' cm²'],['半个圆周长',(v.halfCircumference).toFixed(2)+' cm'],['内接三角形近似面积',v.triangleArea.toFixed(2)+' cm²'],['近似面积 / 圆面积',(v.ratio*100).toFixed(2)+'%']]);$('stage-tip').textContent='先选片数，再拖动拼接进程';
+ }
+ function drawConic(){const deg=S.u*65,c=M.conic(deg),points=M.conicPoints(deg,3.6),cx=310,cy=293,scale=62,yaw=S.yaw;
+  const project=([x,y,z])=>{const xx=x*Math.cos(yaw)-y*Math.sin(yaw),yy=x*Math.sin(yaw)+y*Math.cos(yaw);return [cx+scale*xx,cy-scale*(z*.84-yy*.38)];};
+  const patch=[[-1.8,-1.8],[-1.8,1.8],[1.8,1.8],[1.8,-1.8]].map(([x,y])=>project([x,y,1+c.k*x]));ctx.beginPath();patch.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle='#b6a1e52f';ctx.fill();ctx.strokeStyle='#ab8dd7';ctx.stroke();
+  for(const sign of [-1,1]){for(let z=.6;z<=3;z+=.6){const ring=Array.from({length:73},(_,i)=>project([z*Math.cos(TAU*i/72),z*Math.sin(TAU*i/72),sign*z]));line(ring,'#c9d4e8',1.2);}for(let i=0;i<12;i++){const t=TAU*i/12;line([project([0,0,0]),project([3*Math.cos(t),3*Math.sin(t),sign*3])],'#b9c8df',1.2);}}
+  let previous=null;for(const p of points){if(!p){previous=null;continue;}const q=project(p);if(previous)line([previous,q],C.accent,4);previous=q;}
+  circle(...project([0,0,0]),4,'#6a7892');text('双圆锥与截平面',300,520,20);text('z = 1 + kx',300,40,18,C.accent);
+  roundRect(605,75,310,360,14,'#fbfcff','#e1d9f0');text('沿截平面正视',760,106,18);ctx.save();ctx.beginPath();ctx.rect(620,132,280,280);ctx.clip();line([[620,276],[900,276]],'#d9dfec',1);line([[760,132],[760,412]],'#d9dfec',1);previous=null;const s=37;for(const p of points){if(!p){previous=null;continue;}const q=[760+Math.sqrt(1+c.k*c.k)*p[0]*s,276-p[1]*s];if(previous)line([previous,q],C.accent,3);previous=q;}ctx.restore();text(c.name,760,466,30,C.accent);
+  metrics([['截平面倾角',deg.toFixed(1)+'°'],['当前截线',c.name],['k = tan(倾角)',c.k.toFixed(3)],['二次项判别 1 − k²',Math.abs(c.a)<1e-8?'0':c.a.toFixed(3)]]);$('stage-tip').textContent='模型与平面曲线使用同一组交点';
+ }
+ function drawWave(){const t=S.u*4,A=S.amplitude,f=S.frequency,origin=[75,280],w=810,h=200;line([[75,280],[885,280]],'#b9c8de',2,[5,7]);const pts=[];for(let i=0;i<=240;i++){const x=4*i/240,y=M.wave(x,t,A,f).y;pts.push([origin[0]+w*x/4,origin[1]-h*y/.4]);}line(pts,'#21949a',4);for(let i=0;i<=40;i++){const x=i/10,y=M.wave(x,t,A,f).y;circle(origin[0]+w*x/4,origin[1]-h*y/.4,3,'#21949a');}
+  const mark=M.wave(2,t,A,f),mx=480,my=origin[1]-h*mark.y/.4;line([[mx,70],[mx,490]],'#d594a4',2,[5,6]);if(S.trace){for(let i=0;i<28;i++){const yy=M.wave(2,t-i*.035,A,f).y;circle(mx,origin[1]-h*yy/.4,3,'#e6a4b8');}}
+  circle(mx,my,10,'#cb5572','#fff');text('标记的是同一个质点',mx,43,21,'#b54766');arrow([710,85],[850,85],'#168b91',3);text('波形传播方向',780,116,18);arrow([mx+40,170],[mx+40,233],'#cb5572');arrow([mx+40,390],[mx+40,327],'#cb5572');text('质点的横坐标固定',480,518,20);text('0 m',75,317,16);text('4 m',885,317,16);
+  metrics([['演示时间',t.toFixed(2)+'秒'],['红点横坐标','2.00 m（不变）'],['红点位移',mark.y.toFixed(3)+' m'],['波长 λ = v / f',mark.lambda.toFixed(2)+' m']]);$('stage-tip').textContent='波速固定1米/秒；红点上下振动';
+ }
+ function drawStates(){const heat=S.heat,time=S.time+S.u*5,points=M.particles(heat,time);roundRect(110,66,740,406,18,'#fcfdff','#c7d5e9');const state=heat<.32?'固态':heat<.72?'液态':'气态';if(state==='液态'){ctx.fillStyle='#dceafd55';ctx.fillRect(112,295,736,174);}for(const p of points){const x=130+p.x*700,y=80+p.y*370;circle(x,y,p.id===0?10:6,p.id===0?'#d65c73':C.accent,p.id===0?'#fff':null);}text(state+'粒子行为示意',480,32,23,C.accent);text('同一批36个粒子 · 粒子大小保持不变',480,516,19);metrics([['比较状态',state+'示意'],['粒子数量','36个（不变）'],['粒子大小','保持不变'],['位置与运动',state==='固态'?'位置附近振动':state==='液态'?'相邻、可换位':'间距大、分布全容器']]);$('stage-tip').textContent='相对加热指标；非具体物质温度';
+ }
+ function drawBlood(){const blue='#4c86cf',red='#d55d70',at=M.bloodAt(S.u);roundRect(308,177,310,215,34,'#fff6f8','#efdce3');
+  for(const p of M.bloodPaths){ctx.beginPath();ctx.moveTo(...p.points[0]);ctx.bezierCurveTo(...p.points[1],...p.points[2],...p.points[3]);ctx.strokeStyle=p.color==='blue'?blue:p.color==='red'?red:'#aa8cbe';ctx.lineWidth=17;ctx.stroke();ctx.strokeStyle='#fff9';ctx.lineWidth=2;ctx.stroke();}
+  roundRect(330,203,120,64,14,'#edf4ff',blue);roundRect(330,297,120,64,14,'#edf4ff',blue);roundRect(485,203,120,64,14,'#fff0f2',red);roundRect(485,297,120,64,14,'#fff0f2',red);text('右心房',390,235,20,blue);text('右心室',390,329,20,blue);text('左心房',545,235,20,red);text('左心室',545,329,20,red);
+  for(let i=0;i<24;i++){const b=M.bloodAt(S.u-i/24),color=b.oxygen>.5?red:blue;circle(...b.point,4,color,'#fff');}circle(...at.point,10,'#ffcb54','#775318');
+  text('肺部毛细血管 · 气体交换',435,36,20,'#866b9a');text('肺动脉',160,225,19,blue);text('肺静脉',713,200,19,red);text('主动脉',760,359,19,red);text('静脉回流',177,389,18,blue);text('身体组织毛细血管',467,548,20,'#866b9a');arrow([390,267],[390,294],blue,3);arrow([545,267],[545,294],red,3);
+  metrics([['标记血滴所在路径',at.path.name],['含氧相对状态',at.oxygen>.65?'较高':at.oxygen<.35?'较低':'交换变化中'],['图示颜色','红蓝不表示真实血液颜色']]);$('stage-tip').textContent='黄色标记用于追踪同一滴血';
+ }
+ const moonDisk=document.createElement('canvas');moonDisk.width=moonDisk.height=220;const moonCtx=moonDisk.getContext('2d');
+ function drawMoonDisk(u){const d=M.moon(u),image=moonCtx.createImageData(220,220),r=108;for(let j=0;j<220;j++)for(let i=0;i<220;i++){const x=(i-110)/r,y=(j-110)/r,rr=x*x+y*y;if(rr>1)continue;const z=Math.sqrt(1-rr),light=d.sun[0]*x+d.sun[1]*z,b=light>0?125+Math.round(105*Math.sqrt(light)):22;const p=(j*220+i)*4;image.data[p]=b;image.data[p+1]=b+2;image.data[p+2]=Math.min(255,b+8);image.data[p+3]=255;}moonCtx.putImageData(image,0,0);}
+ function drawMoon(){const m=M.moon(S.u),cx=300,cy=285,R=175,mx=cx+R*Math.cos(m.theta),my=cy-R*Math.sin(m.theta);text('空间视角 · 北天极方向俯视',300,35,20);circle(cx,cy,R,null,'#d6def0');
+  for(const y of [130,205,280,355,430])arrow([535,y],[105,y],'#f0d28a',2);circle(cx,cy,43,'#426da2');ctx.save();ctx.beginPath();ctx.arc(cx,cy,43,-Math.PI/2,Math.PI/2);ctx.closePath();ctx.fillStyle='#6fa0cd';ctx.fill();ctx.restore();text('地球',cx,cy+70,19);line([[cx,cy],[mx,my]],'#c1c8e0',1.5,[5,7]);circle(mx,my,21,'#32394b');ctx.beginPath();ctx.arc(mx,my,21,-Math.PI/2,Math.PI/2);ctx.closePath();ctx.fillStyle='#f0e9c4';ctx.fill();text('月球',mx,my-37,18);text('太阳光从右侧照来',300,514,18,'#ae883b');
+  roundRect(600,72,310,365,16,'#f4f6fc','#e0e3f2');text('从地球看月亮',755,110,21);drawMoonDisk(S.u);ctx.drawImage(moonDisk,645,147,220,220);text(m.name,755,405,25,C.accent);text('亮面比例随观察位置改变',755,478,17);
+  metrics([['当前月相',m.name],['看到的受光面积比例',(m.fraction*100).toFixed(1)+'%'],['距本轮新月约',m.days.toFixed(1)+'天'],['月相成因','可见受光面比例改变']]);$('stage-tip').textContent='北半球常见朝向；本页不模拟月食';
+ }
+ new ResizeObserver(invalidate).observe($('stage'));
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)window.parent.postMessage({type:'hivemate:concept-exit-fullscreen',id:C.id},location.origin);if(e.target.matches('input,textarea,button,summary,a'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pause();S.u=M.clamp(S.u+(e.key==='ArrowRight' ? .02 : -.02));if(C.id==='states-matter')S.heat=S.u;followPosition();invalidate();}});
+ invalidate();
+})();
+</script>
+</body></html>

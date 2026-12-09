@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hivemate-courseware-chinese",
+    "version": "1.0.0",
+    "sha256": "365b35d5ae2b77b2c166aefb1fec734f2b9ce235f2aa693bddd2880d324e6866",
+    "bytes": 66493,
+    "entries": 6
+  },
+  {
+    "id": "hivemate-courseware-math",
+    "version": "1.0.0",
+    "sha256": "55b67283b0dd7e04b494fc2b9a16dbee28a762d6ab6540e76c7dc6ea5eff4df4",
+    "bytes": 825909,
+    "entries": 39
+  },
+  {
+    "id": "hivemate-courseware-english",
+    "version": "1.0.0",
+    "sha256": "b59b33ca22e7934a19cbbabc08bc3d90c72b14ba4c450aac3733b44858b895fe",
+    "bytes": 66682,
+    "entries": 6
+  },
+  {
+    "id": "hivemate-courseware-physics",
+    "version": "1.1.0",
+    "sha256": "21b6f3ba82df3798894b8b2e7cb99739b83437c5ef15cc7331abd3880ae3ab2f",
+    "bytes": 167884,
+    "entries": 6
+  },
+  {
+    "id": "hivemate-courseware-chemistry",
+    "version": "1.0.0",
+    "sha256": "971cdf6b866e597bba3f4b9ccf9b9a2f2f6a1cd2ba05224a500fe9b9c7e0c5f4",
+    "bytes": 797756,
+    "entries": 37
+  },
+  {
+    "id": "hivemate-courseware-biology",
+    "version": "1.0.0",
+    "sha256": "4fffa24c3f813c478f5b486f739f4504c7e8aa257b850976e8709769524adba1",
+    "bytes": 16573,
+    "entries": 4
+  },
+  {
+    "id": "hivemate-courseware-geography",
+    "version": "1.0.0",
+    "sha256": "258ac711500102184a0c687270e5a43240cccf3c661ed6b735ace8f2521f4e3c",
+    "bytes": 16662,
+    "entries": 4
+  },
+  {
+    "id": "hivemate-courseware-science",
+    "version": "1.0.0",
+    "sha256": "382f72df34a9a04d55b9c4672b33d43c43f489bfdfbec0c5f729da6e683d371a",
+    "bytes": 30387,
+    "entries": 5
+  }
+]

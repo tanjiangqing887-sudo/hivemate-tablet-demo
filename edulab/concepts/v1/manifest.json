@@ -1,0 +1,92 @@
+{
+  "source": "https://github.com/wy51ai/edulab",
+  "upstreamKernelCommit": "805fdc5dd6bdf942290a7791924bf0ee08f26632",
+  "renderer": "HiveMate topic extensions following the EduLab lesson workflow",
+  "sympy": "1.14.0",
+  "checks": {
+    "circleArea": "pi*r**2",
+    "inscribedLimit": "pi*r**2",
+    "conicEquation": "-k**2*x**2 - 2*k*x + x**2 + y**2 - 1",
+    "conicTransitionDegrees": 45,
+    "moonIlluminationAtQuarterTurns": [
+      0,
+      0.5,
+      1,
+      0.5
+    ]
+  },
+  "lessons": [
+    {
+      "id": "circle-area",
+      "title": "圆的面积，从切拼中发现",
+      "file": "circle-area.html",
+      "sha256": "815aeb31534c3bf3a5c272b788bd3306d78b2da736fba895ae393226d95683ac"
+    },
+    {
+      "id": "conic-sections",
+      "title": "一张平面，截出四种曲线",
+      "file": "conic-sections.html",
+      "sha256": "04ac2a48f707eaef3094057b6a0bb2d8285ef5a0e630a6b1dbe1e49944343717"
+    },
+    {
+      "id": "wave-motion",
+      "title": "波向前走，红点去哪里？",
+      "file": "wave-motion.html",
+      "sha256": "ba59cf9182eb49b200bc41c3654c69a4e4beaa7751aff61380c9914233caddc6"
+    },
+    {
+      "id": "states-matter",
+      "title": "同一批粒子，三种物态",
+      "file": "states-matter.html",
+      "sha256": "c0569c4b21a479e5120865a265dadf86a2c0775a1fd2a4dc67bbd98046e6efdd"
+    },
+    {
+      "id": "blood-circulation",
+      "title": "跟随一滴血，走完两个循环",
+      "file": "blood-circulation.html",
+      "sha256": "0db4519b75b6a39fe41705ddd1f9eef74932fcf95c45a7fb95031e7fde05bf79"
+    },
+    {
+      "id": "moon-phases",
+      "title": "同一轮月亮，两种观察视角",
+      "file": "moon-phases.html",
+      "sha256": "188551b05091a7d31de6fdb258f922b940a68d647ad49865af3aeb0b78262bc8"
+    },
+    {
+      "id": "poem-imagery",
+      "title": "让诗里的景物，一层层出现",
+      "file": "poem-imagery.html",
+      "sha256": "2195e727245cfa13da24f6225f9b2dda513a918cdabc01498ba5b643cc45a5f2"
+    },
+    {
+      "id": "narrative-order",
+      "title": "事情怎样发生，文章怎样讲",
+      "file": "narrative-order.html",
+      "sha256": "d49c6ff3fecbbeb67ac94f895df2ece15dda4667ecaa435caab8611c55742028"
+    },
+    {
+      "id": "figurative-language",
+      "title": "同一条小河，三种表达",
+      "file": "figurative-language.html",
+      "sha256": "637904bb2a7fb3889d17476affe83752331e6c7911f0d60ea0bc1ee08b3a3e32"
+    },
+    {
+      "id": "english-prepositions",
+      "title": "Move the ball：把位置关系说出来",
+      "file": "english-prepositions.html",
+      "sha256": "87e6df8528589376017a3dd7aa81b42de814621278d1c5190e009d4fc868a9c4"
+    },
+    {
+      "id": "english-tense",
+      "title": "同一个动作，放到不同时间",
+      "file": "english-tense.html",
+      "sha256": "d0dfe855e58a35c569621a9dc86850801e015dbe3db158bf04bed335105bf8db"
+    },
+    {
+      "id": "english-voice",
+      "title": "词块换位，谁做了什么并没有变",
+      "file": "english-voice.html",
+      "sha256": "979e167897b1b812c24f16d859574246e19a6fab8e8d7d5af5096a0c3f82ca2c"
+    }
+  ]
+}
