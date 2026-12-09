@@ -1,15 +1,15 @@
 {
-  "release": "4187-20261209-03",
+  "release": "4187-20261209-04",
   "source_project": "hivemate-workbench-demo",
   "source_port": 4187,
-  "source_commit": "b38ec9d9748148a5d5f55e3ecdb399c992219465",
-  "source_digest": "98113b2a2761e466c0f0b329b815d943d3bec5c8263368860653dc7c49e0b9df",
-  "build_entry": "index-CLf8lKUw.js",
-  "build_index_sha256": "0059e0d5fe3069e055436e8193968a0cad49123de99a05ef2d25e8b1812692da",
-  "entry_gate": "demo-access-4187-20261209-03.js",
+  "source_commit": "ed27224a0b5a947cb0609f86ada887eaa9627b1b",
+  "source_digest": "de6c4bbc10a6a50a52d6da78d1b861b60af65224894fab72205ff3f918ee29c0",
+  "build_entry": "index-CIgUK9-4.js",
+  "build_index_sha256": "4ca5367aa5d4e7c1e82dcec4adad190cec3e4477c7b63cda7c1a9a17c7b55d8a",
+  "entry_gate": "demo-access-4187-20261209-04.js",
   "roles": {
-    "teacher": "?teacher-workspace=1&release=4187-20261209-03",
-    "student": "?preview-role=student&release=4187-20261209-03",
-    "parent": "?preview-role=parent&release=4187-20261209-03"
+    "teacher": "?teacher-workspace=1&release=4187-20261209-04",
+    "student": "?preview-role=student&release=4187-20261209-04",
+    "parent": "?preview-role=parent&release=4187-20261209-04"
   }
 }
