@@ -22,5 +22,16 @@
 :is(#app-viewport, body) [data-ui-action][data-ui-action]:focus-visible { outline: 3px solid #0066ff66; outline-offset: 3px; }
 :is(#app-viewport, body) [data-ui-action] > svg { width: 16px; height: 16px; flex-shrink: 0; color: inherit; }
 .hmp-live-classroom > [data-ui-action] { display: flex; }
+/* Parent form actions retain their mobile dimensions and role palette. */
+body .hmp-device #app :is(.hmp-primary, .hmp-secondary)[data-ui-action][data-ui-action] {
+  min-height: 48px !important; border-radius: 12px !important;
+  font-size: 15px !important; line-height: 22px !important;
+}
+body .hmp-device #app .hmp-primary[data-ui-action][data-ui-action] {
+  background: var(--hmp-accent) !important; border-color: var(--hmp-accent) !important; color: #fff !important;
+}
+body .hmp-device #app .hmp-secondary[data-ui-action][data-ui-action] {
+  background: var(--hmp-tint) !important; color: var(--sub) !important;
+}
 @media (pointer: coarse) { :is(#app-viewport, body) [data-ui-action][data-ui-action] { min-height: 44px !important; } }
 @media (prefers-reduced-motion: reduce) { :is(#app-viewport, body) [data-ui-action][data-ui-action] { transition: none; } }

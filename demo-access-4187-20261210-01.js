@@ -2,9 +2,9 @@
   'use strict';
   const script=document.currentScript;
   const base=new URL('./',script.src);
-  const key='hivemate-demo-access:4187-20261209-07:'+base.pathname;
+  const key='hivemate-demo-access:4187-20261210-01:'+base.pathname;
   const lifetime=8*60*60*1000;
-  const salt="bb9392f76da48156919ff46ae8cd8178",expected="115a2b022a3f341e269ad872b0fac614ed1daa4fcbe5d942940dc3f1e3f41aa4";
+  const salt="3aab9d0c56a2c9c5bbbf63e84eb6f373",expected="f4f5011edf49d2dad8cd67495bcd1448fe1149baab5373bd10f6d845b713d145";
   const loginURL=new URL('access.html',base);
   const isLogin=location.pathname===loginURL.pathname;
   const now=Date.now();

@@ -1,0 +1,87 @@
+{
+  "pack-predict": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "两盒一样大的礼物，合在一起包装。先别急着算。请预测：合起来以后，少包了几块原来的面？说说你的理由。",
+    "file": "pack-predict-e1efea7b3086.mp3"
+  },
+  "pack-identify": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "请分别找到蓝色的面和金色的面。蓝色是A盒的上面，金色是B盒的下面。它们大小相同，但分别属于两个盒子。",
+    "file": "pack-identify-35a9d5147a6a.mp3"
+  },
+  "pack-join": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "拖动进度条，让两个盒子慢慢合拢。盯住蓝色和金色，追踪它们去了哪里。接触的位置有一处，参与接触的面有几块？",
+    "file": "pack-join-e5497e02aef7.mp3"
+  },
+  "pack-deduct0": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "两盒原来的总面积是一千四百平方厘米。请把每一次减法，对应到一块有来处的面。先减去A盒的上面。",
+    "file": "pack-deduct0-42f08cb3d878.mp3"
+  },
+  "pack-deduct1": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "减去A盒的上面以后，B盒的下面还算在总面积里。可是它也已经藏到里面了。这一块面还需要包装纸吗？",
+    "file": "pack-deduct1-58c3e2c9d5e1.mp3"
+  },
+  "pack-deduct2": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "同一次接触，让两个原来露在外面的面都变成了内部面。所以要减去两块接触面的面积。二表示来自两个盒子的两块面，二百是每块面的面积。",
+    "file": "pack-deduct2-13a379def189.mp3"
+  },
+  "pack-transfer": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "现在换成长乘高的面接触。每个盒子藏起来的是哪块面？请分别追踪，再判断总共少了多少面积。",
+    "file": "pack-transfer-545cd5e4d44e.mp3"
+  },
+  "bio-all": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "左边是叶肉细胞，右边是洋葱鳞片叶内表皮细胞。先筛出共有结构，再突出叶绿体的差异。相同与不同，可以同时存在。",
+    "file": "bio-all-4cd81422498e.mp3"
+  },
+  "bio-common": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "两侧都保留了细胞壁、细胞膜、细胞质、细胞核和液泡。没有叶绿体，并不意味着这些结构也不存在。",
+    "file": "bio-common-a062f3b8235e.mp3"
+  },
+  "bio-difference": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "叶肉细胞有叶绿体，洋葱鳞片叶内表皮细胞通常没有。其他内部结构只是暂时隐藏，便于比较。放回全部结构，再检查你的判断。",
+    "file": "bio-difference-6815e892596c.mp3"
+  },
+  "bio-off": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "选择一个细胞结构，看看它在哪里，再联系它的功能。也可以换一种观察材料，核对刚才发现的共同点和不同点。",
+    "file": "bio-off-1935729daeaa.mp3"
+  },
+  "race-start": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "直接交换田忌的两匹马，观察三场对位怎样一起改变。三匹马各只能出场一次。第一场用掉一匹，后面还能怎样安排？",
+    "file": "race-start-3569813a302e.mp3"
+  },
+  "race-middle": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "看看哪些马已经用掉，哪些还保留着。结合后面的对手，想一想：第一场的取舍，会给后两场留下怎样的机会？",
+    "file": "race-middle-c957e3528338.mp3"
+  },
+  "race-end": {
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "text": "请结合三场对位和课文说明这个取舍的依据，再改变对手的顺序，检验安排是否仍然成立。不能只说，换个顺序就能赢。",
+    "file": "race-end-deb1755e0799.mp3"
+  },
+  "city-question": {
+    "voice": "en-GB-RyanNeural",
+    "text": "Excuse me. How do I get to the library?",
+    "file": "city-question-c98de8068174.mp3"
+  },
+  "city-route": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "Go straight for three blocks. Turn right. Go straight for three blocks. The library is here.",
+    "file": "city-route-c3fa31eda6ce.mp3"
+  },
+  "city-challenge": {
+    "voice": "en-GB-SoniaNeural",
+    "text": "Go straight for three blocks. Turn left. Go straight for one block. The library is here.",
+    "file": "city-challenge-7bc82dd97493.mp3"
+  }
+}

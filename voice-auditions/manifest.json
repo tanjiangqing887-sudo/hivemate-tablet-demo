@@ -1,0 +1,88 @@
+{
+  "texts": {
+    "zh": "同学们，请先看这两个盒子。合在一起以后，少包了几块面呢？先别急着计算。我们把它们慢慢分开：蓝色的面属于下面的盒子，金色的面属于上面的盒子。再合起来，看看这两块面去了哪里。",
+    "en": "Excuse me. How do I get to the library? Go straight for three blocks. Then turn right, and go straight for one more block. The library is on your left. Now, imagine you are facing a different direction. Which way is your right?"
+  },
+  "voices": [
+    {
+      "id": "zh-CN-XiaoxiaoNeural",
+      "name": "晓晓",
+      "gender": "女声",
+      "accent": "普通话",
+      "lang": "zh",
+      "file": "zh-CN-XiaoxiaoNeural.mp3",
+      "bytes": 118800,
+      "rate": "-5%"
+    },
+    {
+      "id": "zh-CN-XiaoyiNeural",
+      "name": "晓伊",
+      "gender": "女声",
+      "accent": "普通话",
+      "lang": "zh",
+      "file": "zh-CN-XiaoyiNeural.mp3",
+      "bytes": 115056,
+      "rate": "-5%"
+    },
+    {
+      "id": "zh-CN-YunxiNeural",
+      "name": "云希",
+      "gender": "男声",
+      "accent": "普通话",
+      "lang": "zh",
+      "file": "zh-CN-YunxiNeural.mp3",
+      "bytes": 114912,
+      "rate": "-5%"
+    },
+    {
+      "id": "zh-CN-YunjianNeural",
+      "name": "云健",
+      "gender": "男声",
+      "accent": "普通话",
+      "lang": "zh",
+      "file": "zh-CN-YunjianNeural.mp3",
+      "bytes": 121680,
+      "rate": "-5%"
+    },
+    {
+      "id": "en-GB-SoniaNeural",
+      "name": "Sonia",
+      "gender": "女声",
+      "accent": "英式英语",
+      "lang": "en",
+      "file": "en-GB-SoniaNeural.mp3",
+      "bytes": 103248,
+      "rate": "-5%"
+    },
+    {
+      "id": "en-GB-RyanNeural",
+      "name": "Ryan",
+      "gender": "男声",
+      "accent": "英式英语",
+      "lang": "en",
+      "file": "en-GB-RyanNeural.mp3",
+      "bytes": 118224,
+      "rate": "-5%"
+    },
+    {
+      "id": "en-US-AriaNeural",
+      "name": "Aria",
+      "gender": "女声",
+      "accent": "美式英语",
+      "lang": "en",
+      "file": "en-US-AriaNeural.mp3",
+      "bytes": 118800,
+      "rate": "-5%"
+    },
+    {
+      "id": "en-US-GuyNeural",
+      "name": "Guy",
+      "gender": "男声",
+      "accent": "美式英语",
+      "lang": "en",
+      "file": "en-US-GuyNeural.mp3",
+      "bytes": 115920,
+      "rate": "-5%"
+    }
+  ]
+}

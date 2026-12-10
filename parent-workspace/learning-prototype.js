@@ -26,7 +26,7 @@ window.learningPrototype = (() => {
     const subjects = data.reportSubjects(current);
     const summary = metrics([[new Set(current.activities.map(row=>row.day)).size+' 天','有学习记录'],[current.activities.length+' 项','学习活动'],[subjects.length+' 科','有记录']]);
     const date = `<div class="lr-preview-date"><strong>${data.learningReportDays[state.day]}</strong><select aria-label="回看日期" onchange="learningPrototype.day(this.value)">${data.learningReportDays.map((value,i)=>`<option value="${i}" ${state.day===i?'selected':''}>${i===0?'今天':value}</option>`).join('')}</select></div>`;
-    const tabs = state.detail==='home'?`<div class="lr-preview-tabs">${button('总览',"tab('overview')",state.tab==='overview')}${button('周报',"tab('week')",state.tab==='week')}</div>`:link('‹ 返回学情',"detail('home')");
+    const tabs = state.detail==='home'?`<div class="lr-preview-tabs">${button('总览',"tab('overview')",state.tab==='overview')}${button('周报',"tab('week')",state.tab==='week')}</div>`:'';
     const correctionLabel = `${corrected} 道有订正记录 · ${mistakes.length-corrected} 道暂无订正记录`;
     let body;
     if(state.detail==='mistakes'){

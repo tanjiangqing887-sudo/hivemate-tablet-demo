@@ -444,3 +444,9 @@ button.hmp-growth-child strong{color:var(--hmp-accent)}
 .hmp-growth-encourage{background:linear-gradient(120deg,#e2f4ef,#edf8f6)}
 .hmp-growth-encourage-icon,.hmp-growth-encourage>svg{color:#347b70}
 .parent-screen .lr-preview-hero{background:linear-gradient(125deg,#e1efff,#f0f8ff)!important}
+
+/* Optional composition aids stay subordinate to writing and sending. */
+.hmp-writing-help,.hmp-voice-tools{margin:0 0 12px;color:var(--sub)}
+.hmp-writing-help>summary,.hmp-voice-tools>summary{min-height:44px;padding:10px 0;cursor:pointer;font-size:14px}
+.hmp-writing-help .hmp-prompts{margin-top:8px}
+.hmp-voice-tools .hmp-record{margin-top:8px}
